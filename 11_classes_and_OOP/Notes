@@ -1,0 +1,527 @@
+// Java script and classes
+
+//object
+// --- methods and properties  ke collection hote hai  Object;
+// --- tolower Case
+
+//  oop
+//(Matlab programming ka ek style jisme hum real-world cheezon ko
+//object ke form me represent karte hain.)
+//JavaScript ek prototype-based OOP language hai
+//(lekin ES6 ke baad class syntax aa gaya, jo easy hai)
+
+//why use oop
+//1️⃣ Real-world cheezon ko code me dikhane ke liye
+
+// OOP me hum code ko real duniya jaise likhte hain.
+
+// Real life 👉
+
+// Car
+// Student
+// Bank Account
+
+// Code me 👉
+
+// Car object
+// Student object
+// Account object
+
+// Isse logic samajhna easy ho jata hai 🧠
+
+
+// 2️⃣Code ko organized rakhne ke liye
+// Bina OOP ke:
+// Sab functions idhar-udhar
+// Variables mix
+// Debug karna mushkil 😵
+// OOP ke saath:
+// Har cheez apni class me
+// Clear structure
+// Code clean & readable ✨
+
+// 3️⃣ Code repeat hone se bachane ke liye
+// Inheritance ki wajah se:
+// Ek baar code likho
+// Baar-baar reuse karo
+// 👉 “Write once, use many times”
+// Isse:
+// Time bachta hai ⏱️
+// Errors kam hote hain
+
+// 4️⃣ Large projects handle karne ke liye
+// Chhota project → simple JS chal jata hai
+// Bada project → bina OOP chaos 😬
+// OOP:
+// Project ko parts me tod deta hai
+// Team work easy ho jata hai
+// Future me changes simple ho jaate hain
+
+// 5️⃣ Security ke liye (Data hide karna)
+// Encapsulation ki wajah se:
+// Important data direct access se safe
+// Sirf allowed cheez hi bahar dikhe
+
+// Real-life example:
+// ATM machine 🏧
+// Tum sirf PIN dalte ho
+// Bank ka system hidden rehta hai
+
+// 6️⃣ Maintenance aur updates easy hote hain
+// Agar kal:
+// Ek feature change karna ho
+// Bug fix karna ho
+
+// OOP me:
+// Sirf related class touch hoti hai
+// Poora code todna nahi padta 🔧
+
+// 7️⃣ Industry & jobs ke liye MUST
+// Reality check 👇
+// React
+// Angular
+// Node.js
+// Backend frameworks
+
+// 🧱 OOP ke 4 Pillars
+
+// 1️⃣ Encapsulation
+// 2️⃣ Inheritance
+// 3️⃣ Polymorphism
+// 4️⃣ Abstraction
+
+// 1️⃣ Encapsulation (Data ko bandh ke rakhna 🔐)
+
+// 🔹 Matlab
+// Data + Functions ko ek unit (class) me rakhna
+// aur unnecessary cheezon ko bahar se hide karna.
+
+// 🔹 Real-life example
+// ATM Machine 🏧
+// Tum sirf → PIN + Amount dalte ho
+// Andar ka logic (server, balance check) → hidden
+
+// 🔹 JavaScript example
+// class BankAccount {
+//   constructor(balance) {
+//     this.balance = balance;
+//   }
+//   getBalance() {
+//     return this.balance;
+//   }
+// }
+
+// const acc = new BankAccount(5000);
+// acc.getBalance(); // 5000
+
+
+// 👉 Balance direct modify nahi, function ke through access
+// ✔ Secure
+// ✔ Controlled access
+
+// 2️⃣ Inheritance (Property lena 👨‍👦)
+
+// 🔹 Matlab
+// Ek class dusri class ke features inherit karti hai
+
+// 🔹 Real-life example
+// Father → Son
+// Father: height, surname
+// Son: height, surname + apni skills
+// 🔹 JavaScript example
+// class Animal {
+//   eat() {
+//     console.log("Eating...");
+//   }
+// }
+// class Dog extends Animal {
+//   bark() {
+//     console.log("Barking...");
+//   }
+// }
+// const dog = new Dog();
+// dog.eat();   // inherited
+// dog.bark();  // own
+
+
+// 👉 Code repeat nahi
+// 👉 Reusability badhti hai
+
+// 3️⃣ Polymorphism (Ek cheez, alag behavior 🎭)
+
+// 🔹 Matlab
+// Same function name, lekin different kaam
+
+//🔹 Real-life example
+// Ek aadmi:
+// Ghar me → beta
+// Office me → employee
+// Doston me → friend
+// Naam same, role change 😉
+
+// 🔹 JavaScript example
+// class Shape {
+//   draw() {
+//     console.log("Drawing shape");
+//   }
+// }
+// class Circle extends Shape {
+//   draw() {
+//     console.log("Drawing circle");
+//   }
+// }
+// const s = new Circle();
+// s.draw(); // Drawing circle
+
+
+// 👉 Same method draw()
+// 👉 Output different
+
+// 4️⃣ Abstraction (Sirf kaam dikhana ⚙️)
+// 🔹 Matlab
+// Kaise ho raha hai chhupao,
+// sirf kya ho raha hai dikhao
+
+// 🔹 Real-life example
+
+// Car 🚗
+// Tum accelerator dabate ho
+// Engine ka internal process nahi jaante
+
+// 🔹 JavaScript example
+// class Car {
+//   start() {
+//     this.#engineStart();
+//   }
+//   #engineStart() {
+//     console.log("Engine started");
+//   }
+// }
+// const car = new Car();
+// car.start();
+
+
+// 👉 User sirf start() jaanta hai
+// 👉 Internal logic hidden
+
+
+
+
+
+
+
+
+
+
+// 🔹 Prototype kya hota hai?
+
+// JavaScript me prototype ek mechanism hai jisse:
+
+// Objects dusre objects se properties aur methods inherit karte hain
+
+// Simple line me:
+// 👉 Prototype = backup store of methods
+
+// 🔹 Real-life example
+
+// Socho 👨‍👦
+
+// Father ke paas → zameen, ghar
+
+// Son ke paas → apni cheezein + father ki cheezein
+
+// Agar son ke paas koi cheez nahi:
+// ➡️ wo father se le leta hai
+
+// 👉 JS me:
+
+// Object = son
+
+// Prototype = father
+
+// 🔹 JS me jab property nahi milti to kya hota hai?
+// obj.property
+
+
+// JS steps:
+
+// Pehle object khud me dekhega
+
+// Nahi mili → prototype me dekhega
+
+// Wahan bhi nahi → next prototype
+
+// Last me → null
+
+// 👉 Isko bolte hain Prototype Chain
+
+// 🔹 Simple example
+// const person = {
+//   greet() {
+//     console.log("Hello!");
+//   }
+// };
+
+// const student = {
+//   name: "Rahul"
+// };
+
+// // prototype set
+// student.__proto__ = person;
+
+// student.greet(); // Hello!
+
+
+// 👉 greet() student me nahi
+// 👉 JS ne prototype me dekha
+// 👉 Wahan mil gaya ✔
+
+// 🔹 Constructor function & prototype
+// function User(name) {
+//   this.name = name;
+// }
+
+// User.prototype.sayHi = function () {
+//   console.log("Hi " + this.name);
+// };
+
+// const u1 = new User("Amit");
+// const u2 = new User("Ravi");
+
+// u1.sayHi(); // Hi Amit
+// u2.sayHi(); // Hi Ravi
+
+
+// 👉 sayHi() ek hi jagah (prototype)
+// 👉 Memory save hoti hai 🧠
+
+// 🔹 Class ke peeche bhi prototype hi hota hai
+// class Animal {
+//   eat() {
+//     console.log("Eating...");
+//   }
+// }
+
+// const dog = new Animal();
+// dog.eat();
+
+
+// 👉 class sirf syntactic sugar hai
+// 👉 Andar se JS prototype use karta hai
+
+// 🔹 Prototype chain (visual socho)
+// dog → Animal.prototype → Object.prototype → null
+
+// 🔹 Prototype vs Object
+// Object	Prototype
+// Own properties	Shared properties
+// Direct access	Inherited access
+// Har object ka apna	Sabke liye common
+// 🔹 Prototype kyun important hai?
+
+// ✅ JS ka core concept
+// ✅ Memory efficient
+// ✅ Inheritance possible
+// ✅ Interview favorite topic 🎯
+
+
+
+// new keyword use karne par behind the scenes kya hota hai
+// 1️⃣ Ek naya object create hota hai
+// Jab new keyword use hota hai,
+// JavaScript sabse pehle ek naya khali object bana deti hai.
+
+// 👉 Matlab:
+// “Pehle ek fresh object ready karo”
+
+// 2️⃣ Prototype link hota hai
+// Jo naya object bana hai,
+// use constructor function ke prototype se jod diya jata hai।
+
+// Iska fayda:--
+// Object ko constructor ke methods mil jaate hain
+// Code repeat nahi hota
+
+// 👉 Simple line:
+// “Naye object ko extra features ka rasta mil jata hai”
+
+// 3️⃣ Constructor function call hoti hai
+
+// Ab constructor function:
+// Automatically call hoti hai
+// Aur this naye object ko point karta hai
+
+// Isliye function ke andar likha code:
+// Direct usi naye object ke andar values set karta hai
+// 👉 Matlab:
+// “Function bola jaata hai — is object ko ready karo”
+
+// 4️⃣ Object return hota hai
+// Akhir me JavaScript:
+// Us naye object ko automatically return kar deti hai
+// Agar constructor khud kuch return na kare
+// 👉 Tumhe milta hai:
+// “Ek complete, ready-to-use object”
+
+// Poora flow ek baar me (exam / interview friendly)  
+//CODE--
+// new keyword use hua
+// ⬇
+// naya empty object bana
+// ⬇
+// prototype se link hua
+// ⬇
+// constructor function chali (this = naya object)
+// ⬇
+// object return ho gaya
+
+// One-line yaad rakhne wali baat 🧠
+// new keyword JavaScript ko bolta hai:
+// “Is constructor se mujhe ek naya object bana ke de”
+
+//CALL AND THIS TOPIC
+
+// Here’s what happens behind the scenes with this in JavaScript
+// 1️⃣ this automatic decide hota hai
+// JavaScript me this khud decide karta hai ki wo kis object ko point karega.
+// 👉 Rule:
+// Function kaise call hua — usi par this depend karta hai
+
+// 2️⃣ Object ke through call hone par
+// Agar function object ke saath call hota hai,
+// to this usi object ko refer karta hai।
+// 👉 Matlab:
+// “Jo object call karega, this wahi hoga”
+
+// 3️⃣ Normal function call me
+// Agar function simple call hua:
+// Browser → this = window
+// Strict mode → this = undefined
+// 👉 Isi wajah se beginners ko confusion hota hai ❗
+
+// Here’s what happens behind the scenes with call()
+// 1️⃣ Function pehle se bana hota hai
+// call() naya function nahi banata
+// wo sirf existing function ko use karta hai।
+
+// 👉 Matlab:
+// “Function ready hai, bas chalane ka tareeqa change hoga”
+
+// 2️⃣ call() this ko manually set karta hai
+// Jab call() use hota hai:
+// = JavaScript automatic this ko ignore kar deta hai
+// = Jo object call() me diya gaya hai,
+// wahi this ban jata hai
+// 👉 Simple line:
+// “Tum decide karte ho this kaun hoga”
+
+// 3️⃣ Function turant execute hota hai
+// call():
+// = Function ko immediately run karta hai
+// = this already fixed hota hai
+
+// 👉 Matlab:
+// “Isi object ke saath, abhi ke abhi chalao”
+
+// 4️⃣ Arguments normal pass hote hain
+// call() me:
+// = Pehla argument → this
+// = Baaki arguments → function ke parameters
+
+// 👉 JavaScript ke liye clear hota hai:
+// “Is object ko use karo, aur ye data do”
+
+// Dono ko ek flow me samjho 🧠
+// this (normal)
+// Function call hua
+// ⬇
+// JavaScript ne context dekha
+// ⬇
+// this automatic set hua
+
+// call()__METHOD
+// Function call hua
+// ⬇
+// call() ne bola – this yeh hoga
+// ⬇
+// JavaScript ne wahi maana
+
+// One-line yaad rakhne wali baat 🔥
+// this automatic hota hai,
+// call() usko manual bana deta hai
+
+
+
+
+//ClOSURE
+// Closure kya hota hai? (JavaScript)
+// Closure ka matlab hota hai:
+// Function apne outer scope ke variables ko yaad rakhna
+// Chahe outer function execute ho chuka ho,
+// phir bhi inner function ko wo variables mil jaate hain.
+
+
+// Behind the scenes kya hota hai? (Closure)
+// 1️⃣ Function ke saath uska scope bhi banta hai
+// Jab koi function banta hai:
+// Sirf code hi nahi banta
+// Uske saath scope (memory) bhi attach hoti hai
+
+// 👉 Matlab:
+// “Function apna environment leke chalta hai”
+
+// 2️⃣ Inner function outer variables ko access karta hai
+// Agar ek function:
+// Kisi dusre function ke andar bana ho
+// Aur outer function ke variables use kare
+
+// Toh JavaScript:
+// Un variables ko scope chain me store kar leti hai
+
+// 3️⃣ Outer function khatam ho jata hai, memory nahi jaati
+// Normal case me:
+// Function execute hua → memory free
+// Lekin closure me:
+// Inner function ke reference ki wajah se
+// Outer variables memory me bache rehte hain
+// 👉 Matlab:
+// “Values yaad rakhi jaati hain”
+
+// 4️⃣ Inner function future me bhi values use kar sakta hai
+// Jab inner function baad me call hota hai:
+// JavaScript wahi purani values deta hai
+// Jo outer function me thi
+// 👉 Yehi closure hai ✅
+
+// Simple flow (closure)
+// Outer function call hua
+// ⬇
+// Variable bana
+// ⬇
+// Inner function bana
+// ⬇
+// Outer function finish
+// ⬇
+// Inner function ko variable yaad
+
+// Real-life example (sochne ke liye)
+// Outer function → locker
+// Variable → saman
+// Inner function → chabi
+
+// Locker band ho gaya,
+// lekin chabi wale ke paas saman ka access hai 🔑
+
+// Closure kyun zaroori hai?
+// Data hide karne ke liye (encapsulation)
+// Private variables banane ke liye
+// State maintain karne ke liye
+// Event handlers, callbacks me
+
+// Beginner ke liye ek line 🧠
+// Closure ka matlab:
+// Function apna purana data bhoolta nahi
+
+// Common confusion ❗
+// Closure sirf function ke andar function me hota hai
+// Variables copy nahi hote, reference rehta hai

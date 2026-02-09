@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html Events</title>
+</head>
+<body style="background-color: brown;">
+    <h2>Amazing Image</h2>
+    <div>
+        <ul id="images">
+            <li><img width="200px" id="Delhi" src="https://tse2.mm.bing.net/th/id/OIP.EoL-9bFBbnc1VDPyFMSKDQHaFa?pid=Api&P=0&h=180" alt=""></li>
+            <li><img width="200px" id="Himanchal Pradesh(Jibhi)" src="https://tse4.mm.bing.net/th/id/OIP._PdnL5gVclsvbJsML0HffAHaFH?pid=Api&P=0&h=180" alt=""></li>
+            <li><img width="200px" id="Shimla" src="https://tse4.mm.bing.net/th/id/OIP.7SJieURuQiPzttI9nacJbQHaE8?pid=Api&P=0&h=180" alt=""></li>
+            <li><img width="200px" id="Jaypur" src="https://tse2.mm.bing.net/th/id/OIP.KQ0tpdd2dkXxXo_-VqQORQHaEc?pid=Api&P=0&h=180" alt=""></li>
+            <li><img width="200px" id="Japan" src="https://tse4.mm.bing.net/th/id/OIP.GRDbZ2Mk5gr0UcUgR9d4cQHaEK?pid=Api&P=0&h=180" alt=""></li>
+            <li><img width="200px" id="Darjeeling" src="https://tse1.mm.bing.net/th/id/OIP.EovqhNGcKe0Ik_cDynQLfwHaE8?pid=Api&P=0&h=180" alt=""></li>
+            <li><a style="color: antiquewhite;" id="Google" href="https://www.google.com/search?q=video+caption+generator&oq=video+cap&gs_lcrp=EgZjaHJvbWUqCggBEAAYsQMYgAQyBggAEEUYOTIKCAEQABixAxiABDIKCAIQABixAxiABDIHCAMQABiABDIHCAQQABiABDIHCAUQABiABDIGCAYQRRg9MgcIBxAAGIAEMgcICBAAGIAEMgcICRAAGIAEMg0IChAAGIMBGLEDGIAEMgcICxAAGIAEMgcIDBAAGIAEMgcIDRAAGIAEMgcIDhAAGIAE0gEINDYxNGowajeoAhSwAgHxBXoM8HQ6waZZ8QV6DPB0OsGmWQ&client=ms-android-motorola-rvo3&sourceid=chrome-mobile&ie=UTF-8">Google</a></li>
+        </ul>
+    </div>
+</body>
+<script>
+    //document.getElementById('owl').onclick = function(){
+    //alert("owl clicked")
+    //}
+
+
+    // attachEvent()
+    //jQuery-On
+
+    // document.getElementById('images').addEventListener
+    // ('click',function(e){
+    //     console.log("click in side the ul");
+    // },false);
+    //  document.getElementById('Jaypur').addEventListener
+    //  ('click',function(e){
+    //     console.log("Jaypur");
+    //     e.stopPropagation()
+    // }, false);
+    // document.getElementById('Google').addEventListener
+    // ('click',function(e){
+    //     e.preventDefault();
+    //     console.log("Google clicked");
+    // },false)
+
+    //important topic for interview
+    //type, timestamp. defaultPrevented,
+    //target, toElement,srcElement, currentTarget,
+    //clientX,ClientY,screenX, ScreenY
+    //altkey,ctrlkey, shiftkeycode
+
+    document.querySelector('#images').addEventListener
+    ('click',function(e){
+        console.log(e.target.tagName);
+        if(e.target.tagName === 'IMG'){
+            console.log(e.target.id);
+           let removeIt = e.target.parentNode
+           removeIt.remove()
+        }
+        //removeIt.parentNode.removechild(removeIt)
+    })
+</script>
+</html>
+
